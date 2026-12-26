@@ -2,7 +2,7 @@
 
 Predicts the price of a ride from its pickup point, drop-off point and time, and compares two models on 200,000 public ride records.
 
-**Result:** a random forest cut the average error (RMSE) from $2.13 to $1.87 against linear regression, on 33,804 trips it had never seen.
+**Result:** a random forest cut the typical error (RMSE) from $2.13 to $1.87 against linear regression, on 33,804 trips it had never seen.
 
 | Model | R2 | RMSE | MAE |
 |---|---|---|---|
@@ -17,12 +17,9 @@ Predicts the price of a ride from its pickup point, drop-off point and time, and
 
 ```mermaid
 flowchart LR
-    A["200,000 raw rides"] --> B["Clean: drop missing<br/>and impossible rows"]
-    B --> C["Add distance and<br/>time features"]
-    C --> D["Remove outliers<br/>with the IQR rule"]
-    D --> E["169,019 rides"]
-    E --> F["80% train<br/>135,215 rides"]
-    E --> G["20% test<br/>33,804 rides"]
+    A["200,000 raw rides"] --> B["Clean, add features,<br/>remove outliers"]
+    B --> F["Train on 80%<br/>135,215 rides"]
+    B --> G["Test on 20%<br/>33,804 rides"]
     F --> H["Linear regression<br/>and random forest"]
     H --> I["Compare R2,<br/>RMSE and MAE"]
     G --> I
